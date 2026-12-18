@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프로젝트108 (Project 108) — Indie Game Studio</title>
+  <meta name="description" content="프로젝트108 (Project 108) 공식 홈페이지 · 무한피칭 (Infinite Pitching)" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131c31;
+      --border: #253354;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #172542 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 56px 20px 40px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.9);
+      padding: 28px 20px 36px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .biz-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-bottom: 10px;
+    }
+    .copy {
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">INDIE GAME STUDIO</span>
+    <h1>프로젝트108 (Project 108)</h1>
+    <p class="subtitle">누구나 바로 즐길 수 있는 아케이드·스포츠 모바일 게임을 만듭니다.</p>
+
+    <section class="card">
+      <h2>⚾ 무한피칭 (Infinite Pitching)</h2>
+      <p>타이밍에 맞춰 한 구 한 구 승부를 거는 108구 아케이드 야구 게임. 나홀로 특훈과 실시간 랭킹 배틀(마이너 리그 · 메이저 리그)을 즐겨보세요.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://pitch.project108.games" target="_blank" rel="noopener noreferrer">웹에서 플레이하기</a>
+        <a class="btn btn-secondary" href="https://pitch.project108.games/guide.html" target="_blank" rel="noopener noreferrer">게임 가이드</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📩 고객 지원 및 문의</h2>
+      <p>결제 오류, 계정 복원, 버그 제보 등 모든 문의는 고객 지원 이메일 또는 문의 폼으로 접수해 주세요.</p>
+      <div class="actions">
+        <a class="btn btn-secondary" href="mailto:support@project108.games">support@project108.games</a>
+        <a class="btn btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSdzJ31PCPox0aWHAYY7Lnsw1kl62h-fvu3YLP5Cp5MaaJUQSw/viewform" target="_blank" rel="noopener noreferrer">고객 지원 폼</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://pitch.project108.games/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침 (Privacy Policy)</a>
+        <a href="mailto:support@project108.games">문의하기</a>
+      </div>
+      <div class="biz-info">
+        <span>상호: 프로젝트108</span>
+        <span>대표자: 이혜민</span>
+        <span>사업자등록번호: 313-18-03306</span>
+        <span>주소: 경기도 용인시 수지구 수지로 68, 107동 1403호(상현동, 벽산블루밍아파트)</span>
+        <span>이메일: support@project108.games</span>
+        <span>연락처: 010-9220-6679</span>
+      </div>
+      <div class="copy">© 2026 Project 108. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
