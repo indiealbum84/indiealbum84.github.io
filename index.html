@@ -3,172 +3,570 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>프로젝트108 (Project 108) — Indie Game Studio</title>
-  <meta name="description" content="프로젝트108 (Project 108) 공식 홈페이지 · 무한피칭 (Infinite Pitching)" />
+  <title>PROJECT 108 | 프로젝트108 공식 홈페이지</title>
+  <meta name="description" content="프로젝트108 (PROJECT 108) 공식 홈페이지 — 아케이드·스포츠 모바일 게임 스튜디오" />
+  <link rel="icon" type="image/png" href="https://pitch.project108.games/images/showa-app-icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1220;
-      --card: #131c31;
-      --border: #253354;
-      --text: #f1f5f9;
+      --bg: #07090e;
+      --bg-elev: #0e121b;
+      --bg-card: #131824;
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
-      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #172542 0%, var(--bg) 65%);
+      font-family: 'Noto Sans KR', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 880px;
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 72px;
+      background: rgba(7, 9, 14, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      height: 100%;
       margin: 0 auto;
-      padding: 56px 20px 40px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--accent);
-      font-size: 13px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.06);
+      padding: 3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 14px;
+      color: #cbd5e1;
     }
-    h1 {
-      font-size: clamp(28px, 5vw, 42px);
+    .nav-links a:hover { color: #fff; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .lang-switch button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .lang-switch button.active {
+      background: #fff;
+      color: #07090e;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7,9,14,0.65) 0%, rgba(7,9,14,0.45) 45%, rgba(7,9,14,0.98) 100%),
+        linear-gradient(90deg, rgba(7,9,14,0.92) 0%, rgba(7,9,14,0.55) 55%, rgba(7,9,14,0.35) 100%),
+        url('https://pitch.project108.games/images/showa-field-perspective.webp') center/cover no-repeat;
+      transform: scale(1.03);
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 16px;
-      margin-bottom: 36px;
+    .eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-    .card h2 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-    .card p {
-      color: var(--muted);
+    .hero h1 {
+      font-size: clamp(36px, 5.4vw, 64px);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
       margin-bottom: 20px;
     }
-    .actions {
+    .hero p {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+    .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 700;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 6px;
       font-size: 14px;
-      text-decoration: none;
-      transition: background 0.15s ease;
+      font-weight: 700;
+      transition: all 0.2s ease;
     }
-    .btn-primary {
+    .btn-gold {
       background: var(--accent);
-      color: #111827;
+      color: #0b0f17;
     }
-    .btn-primary:hover {
-      background: var(--accent-hover);
+    .btn-gold:hover { background: #fbbf24; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
     }
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+    .hero-stamp-card {
+      justify-self: end;
+      background: rgba(14, 18, 27, 0.72);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
     }
-    .btn-secondary:hover {
-      border-color: var(--muted);
+    .hero-stamp-card img {
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 12px 28px rgba(0,0,0,0.6));
     }
-    footer {
-      border-top: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.9);
-      padding: 28px 20px 36px;
+    .hero-stamp-card .studio-en {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      font-size: 15px;
+      color: #fff;
+    }
+    .hero-stamp-card .studio-sub {
       font-size: 13px;
       color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 96px 24px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .sec-head {
+      margin-bottom: 44px;
+    }
+    .sec-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    /* Featured Game Showcase */
+    .game-showcase {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .game-media {
+      position: relative;
+      min-height: 380px;
+      background:
+        linear-gradient(135deg, rgba(7,9,14,0.2) 0%, rgba(7,9,14,0.8) 100%),
+        url('https://pitch.project108.games/images/showa-cutin-fireball.webp') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 32px;
+    }
+    .game-title-logo {
+      max-width: 290px;
+      width: 100%;
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,0.85));
+    }
+    .game-body {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .game-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .game-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .game-meta h3 {
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .game-meta span {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .game-desc {
+      color: #cbd5e1;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .feature-list div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .feature-list strong { color: #f8fafc; }
+    .store-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .store-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .store-pill em {
+      font-style: normal;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Studio Values */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pillar {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 30px 26px;
+    }
+    .pillar-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+    .pillar h4 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .pillar p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Support Banner */
+    .support-box {
+      background: linear-gradient(135deg, #131a2b 0%, #0d121d 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 40px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .support-box h3 {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .support-box p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: #05070b;
+      padding: 44px 24px 52px;
+      color: var(--muted);
+      font-size: 13px;
     }
     .footer-inner {
-      max-width: 880px;
+      max-width: 1240px;
       margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
     }
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 14px;
+      gap: 22px;
+      font-weight: 700;
+      color: #e2e8f0;
     }
-    .footer-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .footer-links a:hover {
-      text-decoration: underline;
-    }
-    .biz-info {
+    .footer-links a:hover { color: var(--accent); }
+    .biz-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 18px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      line-height: 1.8;
     }
     .copy {
       font-size: 12px;
       color: #64748b;
     }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-stamp-card { justify-self: start; }
+      .game-showcase { grid-template-columns: 1fr; }
+      .game-media { min-height: 260px; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">INDIE GAME STUDIO</span>
-    <h1>프로젝트108 (Project 108)</h1>
-    <p class="subtitle">누구나 바로 즐길 수 있는 아케이드·스포츠 모바일 게임을 만듭니다.</p>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">
+        <img src="https://pitch.project108.games/images/project-108-studio-stamp.webp" alt="Project 108 Logo" />
+        <span>PROJECT 108</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#games" data-i18n="navGames">게임</a>
+        <a href="#about" data-i18n="navAbout">스튜디오</a>
+        <a href="#support" data-i18n="navSupport">고객지원</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language">
+        <button type="button" class="active" data-lang="ko">KR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
 
-    <section class="card">
-      <h2>⚾ 무한피칭 (Infinite Pitching)</h2>
-      <p>타이밍에 맞춰 한 구 한 구 승부를 거는 108구 아케이드 야구 게임. 나홀로 특훈과 실시간 랭킹 배틀(마이너 리그 · 메이저 리그)을 즐겨보세요.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://pitch.project108.games" target="_blank" rel="noopener noreferrer">웹에서 플레이하기</a>
-        <a class="btn btn-secondary" href="https://pitch.project108.games/guide.html" target="_blank" rel="noopener noreferrer">게임 가이드</a>
+  <main id="top">
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">PROJECT 108 STUDIO</div>
+          <h1 data-i18n="heroTitle">108번의 승부,<br />끝없는 몰입.</h1>
+          <p data-i18n="heroDesc">프로젝트108은 직관적인 손맛과 치열한 전략이 공존하는 글로벌 아케이드·스포츠 모바일 게임을 개발합니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#games" data-i18n="heroBtnGame">대표작 살펴보기</a>
+            <a class="btn btn-outline" href="#support" data-i18n="heroBtnSupport">제휴 · 고객지원</a>
+          </div>
+        </div>
+        <div class="hero-stamp-card">
+          <img src="https://pitch.project108.games/images/project-108-studio-stamp.webp" alt="Project 108 Studio Stamp" />
+          <div class="studio-en">PROJECT 108</div>
+          <div class="studio-sub" data-i18n="stampSub">모바일 게임 개발 스튜디오</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="games">
+      <div class="sec-head">
+        <div class="sec-label">GAMES</div>
+        <h2 class="sec-title" data-i18n="secGames">출시 및 개발 타이틀</h2>
+      </div>
+
+      <div class="game-showcase">
+        <div class="game-media">
+          <img class="game-title-logo" src="https://pitch.project108.games/images/showa-infinite-pitching-title.webp" alt="Infinite Pitching Title" />
+        </div>
+        <div class="game-body">
+          <div class="game-meta">
+            <img class="game-icon" src="https://pitch.project108.games/images/showa-app-icon-512.png" alt="Infinite Pitching App Icon" />
+            <div>
+              <h3 data-i18n="gameName">무한피칭 (Infinite Pitching)</h3>
+              <span data-i18n="gameGenre">아케이드 스포츠 · 글로벌 5개국어 지원</span>
+            </div>
+          </div>
+          <p class="game-desc" data-i18n="gameDesc">
+            찰나의 타이밍으로 스트라이크 존을 꿰뚫는 108구 서바이벌 야구 아케이드. 나홀로 특훈부터 실시간 랭킹전(마이너 리그 · 메이저 리그)까지, 단 한 구로 승부가 갈립니다.
+          </p>
+          <div class="feature-list">
+            <div>⚾ <span data-i18n="feat1"><strong>108구 서바이벌</strong> — 구속 가속과 특수볼을 뚫는 극한의 집중력</span></div>
+            <div>🏆 <span data-i18n="feat2"><strong>마이너 · 메이저 리그</strong> — 1,500 PT 기준 승급하는 글로벌 랭킹 배틀</span></div>
+            <div>🎨 <span data-i18n="feat3"><strong>캐릭터 &amp; 스킨 컬렉션</strong> — 개성 넘치는 투수들과 특수 이펙트</span></div>
+          </div>
+          <div class="store-badges">
+            <span class="store-pill"> App Store <em data-i18n="comingSoon">출시 준비중</em></span>
+            <span class="store-pill">▶ Google Play <em data-i18n="comingSoon2">출시 준비중</em></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>📩 고객 지원 및 문의</h2>
-      <p>결제 오류, 계정 복원, 버그 제보 등 모든 문의는 고객 지원 이메일 또는 문의 폼으로 접수해 주세요.</p>
-      <div class="actions">
-        <a class="btn btn-secondary" href="mailto:support@project108.games">support@project108.games</a>
-        <a class="btn btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSdzJ31PCPox0aWHAYY7Lnsw1kl62h-fvu3YLP5Cp5MaaJUQSw/viewform" target="_blank" rel="noopener noreferrer">고객 지원 폼</a>
+    <section id="about">
+      <div class="sec-head">
+        <div class="sec-label">ABOUT STUDIO</div>
+        <h2 class="sec-title" data-i18n="secAbout">프로젝트108이 만드는 경험</h2>
+      </div>
+      <div class="grid-3">
+        <div class="pillar">
+          <div class="pillar-num">01 / GAMEPLAY</div>
+          <h4 data-i18n="p1Title">본질에 집중한 손맛</h4>
+          <p data-i18n="p1Desc">복잡한 튜토리얼 없이 첫 터치부터 쾌감을 느낄 수 있는 순수 아케이드 액션을 설계합니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 / GLOBAL</div>
+          <h4 data-i18n="p2Title">언어를 넘는 경쟁</h4>
+          <p data-i18n="p2Desc">한국어, 영어, 일본어, 번체중문, 스페인어 등 글로벌 유저들이 하나의 리그에서 맞붙습니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 / CRAFT</div>
+          <h4 data-i18n="p3Title">장인정신 디테일</h4>
+          <p data-i18n="p3Desc">타격감, 사운드, 레트로 일러스트 아트워크까지 작은 디테일 하나도 타협하지 않습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="support-box">
+        <div>
+          <h3 data-i18n="supTitle">고객 지원 및 비즈니스 문의</h3>
+          <p data-i18n="supDesc">결제·계정 복원·버그 제보 또는 협업 문의는 공식 지원 채널을 이용해 주세요.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="mailto:support@project108.games">support@project108.games</a>
+          <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSdzJ31PCPox0aWHAYY7Lnsw1kl62h-fvu3YLP5Cp5MaaJUQSw/viewform" target="_blank" rel="noopener noreferrer" data-i18n="supForm">고객 지원 폼</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div class="footer-links">
-        <a href="https://pitch.project108.games/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침 (Privacy Policy)</a>
-        <a href="mailto:support@project108.games">문의하기</a>
+      <div class="footer-top">
+        <div class="brand">
+          <img src="https://pitch.project108.games/images/project-108-studio-stamp.webp" alt="Project 108" />
+          <span>PROJECT 108</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://pitch.project108.games/privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="privacy">개인정보처리방침</a>
+          <a href="mailto:support@project108.games" data-i18n="contact">문의하기</a>
+        </div>
       </div>
-      <div class="biz-info">
+      <div class="biz-grid">
         <span>상호: 프로젝트108</span>
         <span>대표자: 이혜민</span>
         <span>사업자등록번호: 313-18-03306</span>
@@ -176,8 +574,88 @@
         <span>이메일: support@project108.games</span>
         <span>연락처: 010-9220-6679</span>
       </div>
-      <div class="copy">© 2026 Project 108. All rights reserved.</div>
+      <div class="copy">© 2026 PROJECT 108. All rights reserved.</div>
     </div>
   </footer>
+
+  <script>
+    const I18N = {
+      ko: {
+        navGames: '게임',
+        navAbout: '스튜디오',
+        navSupport: '고객지원',
+        heroTitle: '108번의 승부,<br />끝없는 몰입.',
+        heroDesc: '프로젝트108은 직관적인 손맛과 치열한 전략이 공존하는 글로벌 아케이드·스포츠 모바일 게임을 개발합니다.',
+        heroBtnGame: '대표작 살펴보기',
+        heroBtnSupport: '제휴 · 고객지원',
+        stampSub: '모바일 게임 개발 스튜디오',
+        secGames: '출시 및 개발 타이틀',
+        gameName: '무한피칭 (Infinite Pitching)',
+        gameGenre: '아케이드 스포츠 · 글로벌 5개국어 지원',
+        gameDesc: '찰나의 타이밍으로 스트라이크 존을 꿰뚫는 108구 서바이벌 야구 아케이드. 나홀로 특훈부터 실시간 랭킹전(마이너 리그 · 메이저 리그)까지, 단 한 구로 승부가 갈립니다.',
+        feat1: '<strong>108구 서바이벌</strong> — 구속 가속과 특수볼을 뚫는 극한의 집중력',
+        feat2: '<strong>마이너 · 메이저 리그</strong> — 1,500 PT 기준 승급하는 글로벌 랭킹 배틀',
+        feat3: '<strong>캐릭터 &amp; 스킨 컬렉션</strong> — 개성 넘치는 투수들과 특수 이펙트',
+        comingSoon: '출시 준비중',
+        comingSoon2: '출시 준비중',
+        secAbout: '프로젝트108이 만드는 경험',
+        p1Title: '본질에 집중한 손맛',
+        p1Desc: '복잡한 튜토리얼 없이 첫 터치부터 쾌감을 느낄 수 있는 순수 아케이드 액션을 설계합니다.',
+        p2Title: '언어를 넘는 경쟁',
+        p2Desc: '한국어, 영어, 일본어, 번체중문, 스페인어 등 글로벌 유저들이 하나의 리그에서 맞붙습니다.',
+        p3Title: '장인정신 디테일',
+        p3Desc: '타격감, 사운드, 레트로 일러스트 아트워크까지 작은 디테일 하나도 타협하지 않습니다.',
+        supTitle: '고객 지원 및 비즈니스 문의',
+        supDesc: '결제·계정 복원·버그 제보 또는 협업 문의는 공식 지원 채널을 이용해 주세요.',
+        supForm: '고객 지원 폼',
+        privacy: '개인정보처리방침',
+        contact: '문의하기'
+      },
+      en: {
+        navGames: 'GAMES',
+        navAbout: 'STUDIO',
+        navSupport: 'SUPPORT',
+        heroTitle: '108 Pitches.<br />Infinite Tension.',
+        heroDesc: 'PROJECT 108 crafts high-precision arcade and sports mobile games built for instant feel and fierce global competition.',
+        heroBtnGame: 'Explore Our Game',
+        heroBtnSupport: 'Contact & Support',
+        stampSub: 'Indie Mobile Game Studio',
+        secGames: 'Featured Title',
+        gameName: 'Infinite Pitching',
+        gameGenre: 'Arcade Sports · 5 Languages',
+        gameDesc: 'A 108-pitch survival baseball arcade where split-second timing decides everything—from Solo Training to real-time Minor & Major League ranked battles.',
+        feat1: '<strong>108-Pitch Survival</strong> — Master accelerating speeds and special pitches',
+        feat2: '<strong>Minor &amp; Major Leagues</strong> — Global ranked battles with 1,500 PT promotion',
+        feat3: '<strong>Pitchers &amp; Skins</strong> — Unlockable characters and custom ball trails',
+        comingSoon: 'Coming Soon',
+        comingSoon2: 'Coming Soon',
+        secAbout: 'What We Build',
+        p1Title: 'Pure Arcade Feel',
+        p1Desc: 'Zero bloat—responsive gameplay designed to thrill from the very first tap.',
+        p2Title: 'Global Competition',
+        p2Desc: 'Supporting Korean, English, Japanese, Traditional Chinese, and Spanish in one shared arena.',
+        p3Title: 'Handcrafted Detail',
+        p3Desc: 'From sound design to retro-inspired illustration, every frame is tuned with care.',
+        supTitle: 'Customer Support &amp; Inquiries',
+        supDesc: 'For billing, account recovery, bug reports, or business inquiries, reach us anytime.',
+        supForm: 'Support Form',
+        privacy: 'Privacy Policy',
+        contact: 'Contact'
+      }
+    };
+
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b === btn));
+        document.documentElement.lang = lang;
+        const dict = I18N[lang] || I18N.ko;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+      });
+    });
+  </script>
 </body>
 </html>
